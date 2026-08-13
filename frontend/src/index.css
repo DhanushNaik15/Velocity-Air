@@ -1,0 +1,16 @@
+:root {
+  --velocity-red: #8b0000;
+  --luxury-dark: #121212;
+  --card-bg: #1e1e1e;
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  --transition-speed: 0.3s;
+}
+
+body {
+  background-color: var(--luxury-dark);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, sans-serif;
+  padding: 0;
+  margin: 0;
+}

@@ -1,0 +1,215 @@
+:root {
+  --luxury-gold: #c5a059;
+  --bg-dark: #0a0a0a;
+  --glass: rgba(255, 255, 255, 0.03);
+}
+
+/* --- Refined Navbar --- */
+.navbar {
+  /* 1. Float it above the page content */
+  position: absolute; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  
+  /* 2. Transparent background */
+  background: transparent; 
+  
+  /* 3. Layout and Spacing */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 50px;
+  box-sizing: border-box;
+  
+  /* 4. Keep it on top of the video */
+  z-index: 1000; 
+  
+  /* Optional: subtle border on bottom like the reference */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
+}
+
+/* Ensure all text and links inside are white */
+.navbar, .navbar a, .navbar button {
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+}
+
+/* Clean up your default logout button to match the premium look */
+.navbar button {
+  background: transparent;
+  border: 1px solid white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.navbar button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Hero Section Overhaul --- */
+.hero-container {
+  height: 90vh; /* Bigger hero area */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-left: 20px;
+  margin-top: 20px;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  font-family: 'Playfair Display', serif; /* Elegant serif font */
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* --- Premium Jet Cards --- */
+.jet-grid {
+  padding: 50px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+}
+
+.jet-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  transition: all 0.5s ease;
+}
+
+.jet-card:hover {
+  transform: translateY(-15px);
+  border-color: var(--luxury-gold);
+}
+
+.book-btn {
+  background: transparent;
+  border: 1px solid var(--luxury-gold);
+  color: white;
+  padding: 15px 30px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+.book-btn:hover {
+  background: var(--luxury-gold);
+  color: black;
+}
+
+/* --- Page Layout --- */
+.bookings-page {
+  /* Added extra top padding so the transparent navbar doesn't cover the title */
+  padding: 120px 50px 50px; 
+  max-width: 1400px;
+  margin: 0 auto;
+  color: white;
+  min-height: 100vh;
+}
+
+.no-bookings {
+  color: #aaaaaa;
+  font-size: 1.2rem;
+  margin-top: 20px;
+}
+
+/* --- The Grid --- */
+.bookings-grid {
+  display: grid;
+  /* This tells the grid to automatically put cards side-by-side and wrap to the next line if the screen gets too small */
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); 
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* --- Premium Glass Cards --- */
+.booking-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+}
+
+.booking-card:hover {
+  transform: translateY(-8px);
+  border-color: #c5a059; /* Luxury Gold */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+}
+
+.card-body p {
+  margin: 15px 0;
+  font-size: 0.95rem;
+  color: #dddddd;
+  word-break: break-all; /* Prevents long IDs from breaking the box */
+}
+
+.card-body strong {
+  color: white;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+/* --- Status Badge --- */
+.status-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  font-weight: bold;
+  border: 1px solid #28a745;
+  color: #28a745;
+  margin-bottom: 20px;
+}
+
+/* --- Action Buttons --- */
+.booking-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.action-btn {
+  flex: 1;
+  background: transparent;
+  padding: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.print-btn {
+  border: 1px solid white;
+  color: white;
+}
+
+.print-btn:hover {
+  background: white;
+  color: black;
+}
+
+.cancel-btn {
+  border: 1px solid #ff4d4d;
+  color: #ff4d4d;
+}
+
+.cancel-btn:hover {
+  background: #ff4d4d;
+  color: white;
+}

@@ -1,0 +1,130 @@
+/* --- Main Container --- */
+.fleet-showcase {
+    position: relative;
+    width: 100%;
+    height: 85vh; /* Takes up most of the screen */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 0.5s ease-in-out;
+    background-color: #1a1a1a; /* Fallback color if image doesn't load */
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Top Right Specs Box --- */
+.fleet-specs {
+    position: absolute;
+    top: 120px; /* Adjusted to sit below your transparent navbar */
+    right: 50px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    padding: 25px;
+    color: white;
+    width: 350px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.fleet-specs h3 {
+    margin-top: 0;
+    color: #c5a059; /* Luxury Gold */
+    font-family: 'Playfair Display', serif;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.fleet-specs ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* --- Bottom Glass Slider --- */
+.fleet-slider-container {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.fleet-slider-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.2); /* Semi-transparent white */
+    backdrop-filter: blur(15px); /* The Frosted Glass blur */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 15px 40px;
+    border-radius: 50px; /* Rounded pill shape */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* --- Individual Slider Items --- */
+.slider-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+    min-width: 100px;
+}
+
+.slider-item:hover {
+    opacity: 0.9;
+}
+
+/* The Active State (The selected jet) */
+.slider-item.active {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.slider-item.active .slider-label {
+    color: #000000;
+    font-weight: bold;
+}
+
+.slider-thumb {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.slider-label {
+    color: #333333;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}	
+
+/* Ensure the image container doesn't have extra spacing */
+/* Styling for the thumbnail image container */
+.slider-thumb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px; /* Extra spacing above label */
+}
+
+/* Style the actual thumbnail image */
+.slider-thumb-img {
+    height: 35px; /* Adjust this to make the jets bigger/smaller */
+    width: auto;
+    object-fit: contain; /* Ensures the image isn't squished or stretched */
+    transition: transform 0.3s ease;
+    filter: grayscale(100%) opacity(0.7); /* Sleek greyscale for inactive jets */
+}
+
+/* Make the active jet pop in full color */
+.slider-item.active .slider-thumb-img {
+    transform: scale(1.15); /* Slight "pop" effect */
+    filter: grayscale(0%) opacity(1); /* Full color and visibility */
+}
